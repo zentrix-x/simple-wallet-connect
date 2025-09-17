@@ -1,48 +1,58 @@
 {
-  "app\\page.tsx -> ./components/ProjectIdSetup": {
-    "id": 3593,
+  "app\\page.tsx -> ./components/DemoInstructions": {
+    "id": "app\\page.tsx -> ./components/DemoInstructions",
     "files": [
-      "static/chunks/355.1cff93f913db3d75.js"
+      "static/chunks/_app-pages-browser_app_components_DemoInstructions_tsx.js"
+    ]
+  },
+  "app\\page.tsx -> ./components/ProjectIdSetup": {
+    "id": "app\\page.tsx -> ./components/ProjectIdSetup",
+    "files": [
+      "static/chunks/_app-pages-browser_app_components_ProjectIdSetup_tsx.js"
     ]
   },
   "app\\page.tsx -> ./components/WalletConnectCard": {
-    "id": 4395,
+    "id": "app\\page.tsx -> ./components/WalletConnectCard",
     "files": [
-      "static/chunks/415.28e21eb8a7a9a455.js",
-      "static/chunks/395.8b3e798aeb5716a8.js"
+      "static/chunks/_app-pages-browser_app_components_WalletConnectCard_tsx.js"
     ]
   },
   "app\\page.tsx -> ./components/WalletStatus": {
-    "id": 9086,
+    "id": "app\\page.tsx -> ./components/WalletStatus",
     "files": [
-      "static/chunks/415.28e21eb8a7a9a455.js",
-      "static/chunks/86.550f474e7195af0b.js"
+      "static/chunks/_app-pages-browser_app_components_WalletStatus_tsx.js"
+    ]
+  },
+  "node_modules\\next\\dist\\client\\dev\\hot-reloader\\app\\use-websocket.js -> @vercel/turbopack-ecmascript-runtime/browser/dev/hmr-client/hmr-client.ts": {
+    "id": "node_modules\\next\\dist\\client\\dev\\hot-reloader\\app\\use-websocket.js -> @vercel/turbopack-ecmascript-runtime/browser/dev/hmr-client/hmr-client.ts",
+    "files": [
+      "static/chunks/_app-pages-browser_node_modules_next_dist_client_dev_noop-turbopack-hmr_js.js"
     ]
   },
   "node_modules\\next\\dist\\client\\index.js -> ../pages/_app": {
-    "id": 5139,
+    "id": "node_modules\\next\\dist\\client\\index.js -> ../pages/_app",
     "files": [
-      "static/chunks/139.e8e07991ffedd534.js"
+      "static/chunks/_pages-dir-browser_node_modules_next_dist_pages__app_js.js"
     ]
   },
   "node_modules\\next\\dist\\client\\index.js -> ../pages/_error": {
-    "id": 1646,
+    "id": "node_modules\\next\\dist\\client\\index.js -> ../pages/_error",
     "files": [
-      "static/chunks/646.a702bf538bb261ec.js"
+      "static/chunks/_pages-dir-browser_node_modules_next_dist_pages__error_js.js"
     ]
   },
   "node_modules\\viem\\_esm\\actions\\public\\call.js -> ../../utils/ccip.js": {
-    "id": null,
+    "id": "node_modules\\viem\\_esm\\actions\\public\\call.js -> ../../utils/ccip.js",
     "files": []
   },
   "node_modules\\viem\\_esm\\utils\\rpc\\webSocket.js -> isows": {
-    "id": null,
+    "id": "node_modules\\viem\\_esm\\utils\\rpc\\webSocket.js -> isows",
     "files": []
   },
   "node_modules\\viem\\_esm\\utils\\signature\\recoverPublicKey.js -> @noble/curves/secp256k1": {
-    "id": 8224,
+    "id": "node_modules\\viem\\_esm\\utils\\signature\\recoverPublicKey.js -> @noble/curves/secp256k1",
     "files": [
-      "static/chunks/224.19754300a06a312e.js"
+      "static/chunks/_app-pages-browser_node_modules_viem_node_modules_noble_curves_esm_secp256k1_js.js"
     ]
   }
 }

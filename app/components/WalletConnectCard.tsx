@@ -1,17 +1,20 @@
 'use client'
 
-import { useState } from 'react';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
-import { Button } from './ui/button';
-import { Input } from './ui/input';
-import { Badge } from './ui/badge';
-import { Separator } from './ui/separator';
-import { useWalletConnect } from '../hooks/useWalletConnect';
-import { Loader2, Link, QrCode, Wallet, Zap, Shield, Globe } from 'lucide-react';
-import { cn } from '../lib/utils';
+import { useState, useEffect } from "react";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "./ui/card";
+import { Button } from "./ui/button";
+import { Input } from "./ui/input";
+import { Badge } from "./ui/badge";
+import { Separator } from "./ui/separator";
+import { useWalletConnect } from "../hooks/useWalletConnect";
+import { Loader2, Link, QrCode, Wallet, Zap, Shield, Globe, Copy, Check, Smartphone, Play } from "lucide-react";
+import { cn } from "../lib/utils";
+import QRCode from "qrcode";
 
 export function WalletConnectCard() {
-  const [uri, setUri] = useState('');
+  const [uri, setUri] = useState("");
+  const [qrCode, setQrCode] = useState<string>("");
+  const [copied, setCopied] = useState(false);
   const { 
     initialize, 
     connectUri, 
@@ -23,14 +26,40 @@ export function WalletConnectCard() {
     error 
   } = useWalletConnect();
 
+  // Demo WalletConnect URI for testing
+  const demoUri = "wc:1234567890abcdef@2?relay-protocol=irn&symKey=abcdef1234567890";
+  
+  // Generate QR code for demo URI
+  useEffect(() => {
+    QRCode.toDataURL(demoUri, { width: 256, margin: 2 }, (err, url) => {
+      if (err) {
+        console.error("QR Code generation failed:", err);
+        return;
+      }
+      setQrCode(url);
+    });
+  }, []);
+
+  useEffect(() => {
+    if (uri) {
+      QRCode.toDataURL(uri, { width: 256, margin: 2 }, (err, url) => {
+        if (err) {
+          console.error("QR Code generation failed:", err);
+          return;
+        }
+        setQrCode(url);
+      });
+    }
+  }, [uri]);
+
   const handleConnect = async () => {
     if (!uri.trim()) return;
     
     await connectUri(uri);
-    setUri('');
+    setUri("");
   };
 
-  const activeSessions = Object.entries(sessions) as Array<[string, { peer: { metadata: { name: string; url: string } } }]>;
+  const activeSessions = Object.entries(sessions);
 
   return (
     <div className="w-full max-w-2xl mx-auto space-y-6">
@@ -105,15 +134,73 @@ export function WalletConnectCard() {
             </Button>
           )}
 
-          {/* Connection Section */}
+          {/* Demo Section */}
           {isInitialized && (
-            <div className="space-y-4">
+            <div className="space-y-6">
               <Separator />
               
+              {/* Demo QR Code Section */}
+              <div className="text-center space-y-4">
+                <h3 className="text-lg font-semibold flex items-center justify-center">
+                  <Play className="w-5 h-5 mr-2 text-primary" />
+                  Try the Demo
+                </h3>
+                
+                <div className="bg-muted/30 rounded-lg p-6 border-2 border-dashed border-primary/20">
+                  <div className="space-y-4">
+                    <div className="flex justify-center">
+                      {qrCode ? (
+                        <div className="bg-white p-4 rounded-lg shadow-lg">
+                          <img src={qrCode} alt="WalletConnect QR Code" className="w-48 h-48" />
+                        </div>
+                      ) : (
+                        <div className="w-48 h-48 bg-muted rounded-lg flex items-center justify-center">
+                          <Loader2 className="w-8 h-8 animate-spin" />
+                        </div>
+                      )}
+                    </div>
+                    
+                    <div className="space-y-2">
+                      <p className="text-sm font-medium">Scan this QR code with your Bifrost wallet:</p>
+                      <div className="flex items-center justify-center space-x-2">
+                        <Smartphone className="w-4 h-4 text-primary" />
+                        <span className="text-xs text-muted-foreground">Open Bifrost → Scan QR Code</span>
+                      </div>
+                    </div>
+                    
+                    <div className="flex justify-center space-x-2">
+                      <Button
+                        onClick={() => {
+                          navigator.clipboard.writeText(demoUri);
+                          setCopied(true);
+                          setTimeout(() => setCopied(false), 2000);
+                        }}
+                        variant="outline"
+                        size="sm"
+                        className="flex items-center"
+                      >
+                        {copied ? (
+                          <>
+                            <Check className="w-4 h-4 mr-2 text-green-500" />
+                            Copied!
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="w-4 h-4 mr-2" />
+                            Copy URI
+                          </>
+                        )}
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Manual Connection Section */}
               <div>
                 <h3 className="text-lg font-semibold mb-3 flex items-center">
                   <QrCode className="w-5 h-5 mr-2 text-primary" />
-                  Connect to dApp
+                  Or Connect Manually
                 </h3>
                 
                 <div className="flex space-x-2">
@@ -185,7 +272,7 @@ export function WalletConnectCard() {
         <CardHeader>
           <CardTitle className="text-lg flex items-center">
             <div className="w-6 h-6 rounded-full bg-gradient-to-r from-yellow-500 to-orange-500 mr-3"></div>
-            XRP Ledger Integration
+            XRPL Ledger Integration
           </CardTitle>
         </CardHeader>
         <CardContent>

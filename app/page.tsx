@@ -9,6 +9,7 @@ import { ExternalLink, Book, TestTube } from 'lucide-react';
 const WalletConnectCard = dynamic(() => import('./components/WalletConnectCard').then(mod => ({ default: mod.WalletConnectCard })), { ssr: false });
 const WalletStatus = dynamic(() => import('./components/WalletStatus').then(mod => ({ default: mod.WalletStatus })), { ssr: false });
 const ProjectIdSetup = dynamic(() => import('./components/ProjectIdSetup').then(mod => ({ default: mod.ProjectIdSetup })), { ssr: false });
+const DemoInstructions = dynamic(() => import('./components/DemoInstructions').then(mod => ({ default: mod.DemoInstructions })), { ssr: false });
 
 export default function Home() {
   return (
@@ -50,6 +51,9 @@ export default function Home() {
           <div className="xl:col-span-1 space-y-6">
             <WalletStatus />
             
+            {/* Demo Instructions */}
+            <DemoInstructions />
+            
             {/* Project ID Setup Notice */}
             <ProjectIdSetup />
             
@@ -69,13 +73,13 @@ export default function Home() {
                   <div className="w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0 mt-0.5">
                     <span className="text-xs font-bold text-primary">2</span>
                   </div>
-                  <p>Copy WalletConnect URI from any XRPL dApp</p>
+                  <p>Scan QR code or copy WalletConnect URI</p>
                 </div>
                 <div className="flex items-start space-x-3">
                   <div className="w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0 mt-0.5">
                     <span className="text-xs font-bold text-primary">3</span>
                   </div>
-                  <p>Paste URI and approve connection</p>
+                  <p>Approve connection in your Bifrost wallet</p>
                 </div>
                 <div className="flex items-start space-x-3">
                   <div className="w-6 h-6 rounded-full bg-accent/20 flex items-center justify-center flex-shrink-0 mt-0.5">
@@ -136,4 +140,3 @@ export default function Home() {
     </div>
   );
 }
-
